@@ -28,7 +28,7 @@ h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.12;margin:0;text
 h2{font-size:clamp(28px,4vw,40px);font-weight:700}
 h3{font-size:19px;font-weight:600}
 a{color:inherit}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
 .band{padding:clamp(48px,7vw,88px) 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Poppins,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
@@ -83,14 +83,28 @@ nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
 
 /* work gallery */
 .work{background:var(--soft)}
-.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
-.rail figure{flex:0 0 clamp(220px,28vw,300px);margin:0;scroll-snap-align:start;position:relative}
-.rail img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r)}
-.rail figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);color:var(--ink);font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px}
-.arrows{display:flex;gap:10px}
-.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
-.arrows svg{width:20px;height:20px}
-
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid button{all:unset;cursor:pointer;position:relative;display:block;border-radius:var(--r);overflow:hidden;background:#dfe5ee}
+.grid button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .35s}
+.grid button:hover img{transform:scale(1.03)}
+.grid span{position:absolute;left:8px;bottom:8px;right:8px;background:rgba(255,255,255,.94);color:var(--ink);font-weight:600;font-size:13px;padding:4px 10px;border-radius:999px;width:max-content;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid .zoom{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;color:#fff}
+.grid .zoom svg{width:16px;height:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.grid span{font-size:12px}}
+.more{margin-top:18px;text-align:center}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(8,12,18,.96);display:none;flex-direction:column;color:#fff}
+.lb.open{display:flex}
+.lb-top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:600}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;padding:0 8px 8px;touch-action:pan-y}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;user-select:none}
+.lb button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;display:grid;place-items:center}
+.lb button svg{width:22px;height:22px}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%)}
+.lb .prev{left:12px}.lb .next{right:12px}
+.lb-cap{text-align:center;padding:0 16px calc(14px + env(safe-area-inset-bottom));font-size:15px;opacity:.9}
+.board img{cursor:zoom-in}
 /* process */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
 .step{border-top:4px solid var(--brand);padding-top:18px}
@@ -164,8 +178,8 @@ footer a{color:#fff;text-decoration:none}
       <a class="phone-big" href="tel:+18457876803"><small>Call or text the office</small>(845) 787-6803</a>
     </div>
     <div class="board">
-      <img src="kitchen-3.webp" alt="Finished kitchen with white cabinets, black stone island and marble tile floor" width="750" height="1000">
-      <img class="b2" src="new-build.webp" alt="New home built by SAM NY Construction" style="object-fit:cover" width="750" height="1000">
+      <img data-i="0" src="kitchen-3.webp" alt="Finished kitchen with white cabinets, black stone island and marble tile floor" width="750" height="1000">
+      <img data-i="2" class="b2" src="new-build.webp" alt="New home built by SAM NY Construction" style="object-fit:cover" width="750" height="1000">
       <div class="stamp"><b>20+</b>years</div>
     </div>
   </div>
@@ -196,8 +210,8 @@ footer a{color:#fff;text-decoration:none}
 
 <section class="band work" id="work">
   <div class="wrap">
-    <div class="head"><h2>Recent work</h2><div class="arrows"><button type="button" id="prev" aria-label="Previous photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="Next photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-    <div class="rail" id="rail" tabindex="0" aria-label="Photos of recent jobs"></div>
+    <div class="head"><h2>Recent work</h2><p>Tap any photo to see it full size.</p></div>
+    <div class="grid" id="grid" aria-label="Photos of recent jobs"></div>
   </div>
 </section>
 
@@ -260,6 +274,14 @@ footer a{color:#fff;text-decoration:none}
   </div>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lb-top"><span id="lbn"></span><button type="button" id="lbx" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="lb-stage" id="lbs"><img id="lbi" alt=""></div>
+  <button type="button" class="nav prev" id="lbp" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="nav next" id="lbnx" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="lb-cap" id="lbc"></div>
+</div>
+
 <div class="callbar">
   <a class="btn btn-main" href="tel:+18457876803">Call now</a>
   <a class="btn btn-line" href="#contact" style="color:var(--brand-dk)">Free estimate</a>
@@ -268,17 +290,28 @@ footer a{color:#fff;text-decoration:none}
 <script>
 {
   const photos=[
-    ['kitchen','Kitchen remodel'],['new-build','New construction'],['bath','Bathroom remodel'],['roof','Roofing'],
-    ['addition','Home addition'],['tub-window','Custom tub & tile'],['framing','Framing'],['siding','Siding & exterior'],
-    ['kitchen-2','Kitchen & flooring'],['addition-2','New addition'],['walkway','Paver walkway'],['rough-in','Bathroom rough-in'],
-    ['bath-2','Bathroom remodel'],['trucks','Our crew on site'],['exterior','Exterior & deck stairs'],['tub-tile','Tile work']
+    ['kitchen-3','Kitchen remodel'],['kitchen','Kitchen remodel'],['new-build','New construction'],['bath','Bathroom remodel'],
+    ['addition','Home addition'],['roof','Roofing'],['tub-window','Custom tub & tile'],['framing','Framing'],
+    ['siding','Siding & exterior'],['kitchen-2','Kitchen & flooring'],['addition-2','New addition'],['walkway','Paver walkway'],
+    ['rough-in','Bathroom rough-in'],['bath-2','Bathroom remodel'],['trucks','Our crew on site'],['exterior','Exterior & deck stairs'],
+    ['tub-tile','Tile work'],['crew','The SAM crew']
   ];
-  const rail=document.getElementById('rail');
-  rail.innerHTML=photos.map(([f,c])=>`<figure><img src="${f}.webp" alt="${c} by SAM NY Construction" loading="lazy" width="750" height="1000"><figcaption>${c}</figcaption></figure>`).join('');
-  const step=()=>Math.max(240,rail.clientWidth*0.8);
-  document.getElementById('next').addEventListener('click',()=>rail.scrollBy({left:step(),behavior:'smooth'}));
-  document.getElementById('prev').addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:'smooth'}));
-  rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();rail.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:-step(),behavior:'smooth'})}});
+  const grid=document.getElementById('grid');
+  grid.innerHTML=photos.map(([f,c],i)=>`<button type="button" data-i="${i}" aria-label="View ${c} photo full size"><img src="${f}.webp" alt="${c} by SAM NY Construction" loading="lazy" width="750" height="1000"><span>${c}</span><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></i></button>`).join('');
+  const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc'),lbn=document.getElementById('lbn');
+  let cur=0,lastFocus=null;
+  const show=i=>{cur=(i+photos.length)%photos.length;const[f,c]=photos[cur];lbi.src=f+'.webp';lbi.alt=c;lbc.textContent=c;lbn.textContent=(cur+1)+' / '+photos.length};
+  const open=i=>{lastFocus=document.activeElement;show(i);lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbx').focus()};
+  const close=()=>{lb.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()};
+  document.addEventListener('click',e=>{const el=e.target.closest('[data-i]');if(el&&!lb.contains(el)){open(+el.dataset.i)}});
+  document.getElementById('lbx').addEventListener('click',close);
+  document.getElementById('lbp').addEventListener('click',()=>show(cur-1));
+  document.getElementById('lbnx').addEventListener('click',()=>show(cur+1));
+  document.getElementById('lbs').addEventListener('click',e=>{if(e.target.id==='lbs')close()});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+  let sx=null;
+  lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)show(dx<0?cur+1:cur-1);sx=null});
   document.getElementById('yr').textContent=new Date().getFullYear();
   const f=document.getElementById('f'),ok=document.getElementById('ok');
   f.addEventListener('submit',async e=>{
