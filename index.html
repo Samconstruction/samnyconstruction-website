@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAM NY Construction</title>
+<meta name="description" content="SAM NY Construction — new construction, remodeling, commercial build-outs, framing & drywall, maintenance and cleanouts in Monroe, Orange County and Rockland County, NY. Free estimates: (845) 787-6803.">
+<link rel="icon" href="logo.webp">
+<meta property="og:title" content="SAM NY Construction — Monroe, NY">
+<meta property="og:description" content="New construction, remodeling and commercial projects across Orange and Rockland County. Free estimates: (845) 787-6803.">
+<meta property="og:image" content="https://samnyconstruction.com/roof.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain-spoken local contractor — confident, friendly, no fluff
+   IDEA: a job-site sign — big name, big phone number, real photos of real work
+   PICTURE: the company's own finished kitchen, framed like a project board
+   COLOUR and TYPE: logo blues kept from the current site (#1D56A9, #0A87CF) on deep navy-slate; Poppins headings + DM Sans body (kept from the current site)
+   LAYOUT: phone-first; sticky call bar on phones, two columns on wide screens */
+:root{color-scheme:light;
+  --bg:#ffffff;--brand:#1D56A9;--brand-dk:#163f7d;--on-brand:#fff;--accent:#0A87CF;--on-accent:#fff;--hero:#13233a;--hero-ink:#fff;--chip:rgba(255,255,255,.14);--chip-ink:#fff;--soft:#eaf1fb;--contact:#13233a;
+  --ink:#1d2430;--muted:#556070;--line:#e3e7ec;--card:#fff;--r:14px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px);font-weight:700}
+h3{font-size:19px;font-weight:600}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(48px,7vw,88px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Poppins,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-main{background:var(--brand);color:var(--on-brand)}
+.btn-main:hover{background:var(--brand-dk)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:18px;height:68px}
+.hd .logo{height:50px;width:auto}
+nav{display:flex;gap:22px;margin-left:auto;font-weight:500}
+nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
+.hd .btn{min-height:42px;padding:0 18px}
+@media(max-width:860px){nav{display:none}.hd .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(36px,6vw,72px)}
+.tag{display:inline-block;background:var(--chip);color:var(--chip-ink);font-weight:700;font-size:14px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:700;letter-spacing:-.01em}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);opacity:.9;max-width:34em;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn-line{color:var(--hero-ink)}
+.phone-big{display:block;margin-top:22px;font:700 clamp(24px,3vw,30px) Poppins,sans-serif;text-decoration:none;white-space:nowrap}
+.phone-big small{display:block;font:500 14px "DM Sans",sans-serif;opacity:.75}
+.board{position:relative;aspect-ratio:3/4;max-height:560px;justify-self:center;width:100%;max-width:420px}
+.board img{width:100%;height:100%;object-fit:cover;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.board .b2{position:absolute;width:46%;aspect-ratio:3/4;left:-14%;bottom:-6%;border:6px solid var(--hero);border-radius:16px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.board .stamp{position:absolute;right:-10px;top:22px;background:var(--accent);color:var(--on-accent);font:700 15px/1.15 Poppins,sans-serif;padding:12px 16px;border-radius:12px;box-shadow:0 10px 24px rgba(0,0,0,.25);text-align:center}
+.board .stamp b{display:block;font-size:28px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.board{max-width:340px;margin:8px auto 10px}.board .b2{left:-6%}.board .stamp{right:-4px}}
+
+/* trust strip */
+.strip{background:var(--brand);color:var(--on-brand)}
+.strip ul{list-style:none;margin:0 auto;padding:18px max(5vw,18px);max-width:1180px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;font-weight:600;font-size:15px}
+.strip li{display:flex;gap:10px;align-items:center}.strip svg{width:22px;height:22px;flex:none}
+@media(max-width:760px){.strip ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* services */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:30px}
+.head p{margin:0;color:var(--muted);max-width:34em}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;gap:10px}
+.card .ic{width:52px;height:52px;border-radius:14px;background:var(--soft);color:var(--brand-dk);display:grid;place-items:center}
+.card .ic svg{width:28px;height:28px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.svc{grid-template-columns:1fr}.card{flex-direction:row;align-items:flex-start;gap:16px;padding:18px}.card .ic{flex:none}}
+
+/* work gallery */
+.work{background:var(--soft)}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.rail figure{flex:0 0 clamp(220px,28vw,300px);margin:0;scroll-snap-align:start;position:relative}
+.rail img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r)}
+.rail figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);color:var(--ink);font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.arrows svg{width:20px;height:20px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
+.step{border-top:4px solid var(--brand);padding-top:18px}
+.step .n{font:700 44px/1 Poppins,sans-serif;color:var(--brand);margin-bottom:8px}
+.step p{color:var(--muted);margin:8px 0 0}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* about + areas */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.about img{border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;width:100%}
+.about p{color:var(--muted)}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.areas li{background:var(--soft);color:var(--brand-dk);font-weight:600;padding:7px 14px;border-radius:999px;font-size:15px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+
+/* contact */
+.contact{background:var(--contact);color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,64px)}
+.info{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+.info li{display:flex;gap:14px;align-items:flex-start}
+.info svg{width:24px;height:24px;flex:none;margin-top:2px;color:var(--accent)}
+.info b{display:block;font-family:Poppins,sans-serif}
+.info a{text-decoration:none}
+.social{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.social a{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:600;font-size:15px;min-height:44px}
+.social svg{width:18px;height:18px}
+form{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+form h3{grid-column:1/-1;font-size:22px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+label.full{grid-column:1/-1}
+input,textarea,select{font:16px "DM Sans",sans-serif;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:110px;resize:vertical}
+form .btn{grid-column:1/-1}
+.ok{grid-column:1/-1;background:var(--soft);color:var(--brand-dk);border-radius:10px;padding:12px 14px;font-weight:600;display:none}
+@media(max-width:760px){.cgrid{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+
+footer{background:#10151d;color:#aeb7c4;font-size:15px;padding:32px 0 90px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:#fff;text-decoration:none}
+
+/* phone call bar */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08)}
+.callbar .btn{flex:1;min-height:50px}
+@media(max-width:760px){.callbar{display:flex}}
+@media(min-width:761px){footer{padding-bottom:32px}}
+@media(prefers-reduced-motion:no-preference){.board img{transition:transform .5s}.board:hover img:first-child{transform:rotate(-1deg) scale(1.01)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a href="#top" aria-label="SAM NY Construction home"><img class="logo" src="logo.webp" alt="SAM Construction logo" width="496" height="381"></a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a><a href="#work">Our work</a><a href="#about">About</a><a href="#areas">Areas</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-main" href="tel:+18457876803"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg>(845) 787-6803</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag">Free estimates · Monroe, NY</span>
+      <h1>Building, remodeling and fixing homes and businesses across Orange and Rockland County</h1>
+      <p class="lead">SAM NY Construction has spent more than 20 years on kitchens, baths, new builds, framing, roofing, siding and upkeep, with one crew from first visit to final walkthrough.</p>
+      <div class="cta">
+        <a class="btn btn-main" href="#contact">Get a free estimate</a>
+        <a class="btn btn-line" href="#work">See our work</a>
+      </div>
+      <a class="phone-big" href="tel:+18457876803"><small>Call or text the office</small>(845) 787-6803</a>
+    </div>
+    <div class="board">
+      <img src="kitchen.jpg" alt="Finished kitchen with white cabinets, black stone island and marble tile floor" width="450" height="600">
+      <img class="b2" src="roof.jpg" alt="SAM crew re-roofing a two-story colonial home" style="object-fit:cover" width="800" height="600">
+      <div class="stamp"><b>20+</b>years</div>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <ul>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Fair, honest pricing</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg>Clear updates</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/></svg>Respect for your home</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5.5 6 .6-4.5 4 1.3 6L12 16l-5.3 3.1 1.3-6-4.5-4 6-.6z"/></svg>Careful workmanship</li>
+  </ul>
+</div>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head"><h2>What we do</h2><p>Residential and commercial work, big or small. Not sure if we handle it? Call and ask.</p></div>
+    <div class="svc">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg></div><div><h3>New construction</h3><p>Organized from planning to the final walkthrough: homes, additions and commercial spaces.</p></div></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16M6 20V9h12v11M6 13h12M10 9V5h4v4"/></svg></div><div><h3>Remodeling</h3><p>Kitchens, bathrooms, basements and full renovations, with layout changes and finishes.</p></div></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v16M10 4v16M16 4v16M2 8h20M2 16h20"/></svg></div><div><h3>Framing &amp; drywall</h3><p>Walls, rooms, closets, bathrooms and commercial build-outs, framed, hung and finished.</p></div></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div><div><h3>Maintenance &amp; landscaping</h3><p>Repairs, siding, roofing, concrete paths and yard work that keep a property in shape.</p></div></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h13l3 4v6H3zM3 17h16M7 20a2 2 0 1 0 0-.1M16 20a2 2 0 1 0 0-.1M16 7v4h3"/></svg></div><div><h3>Cleanouts &amp; cleanup</h3><p>Full property cleanouts, debris removal and job-site cleanup, done fast and left broom-clean.</p></div></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V5h9v16M14 9h5v12M8 9h3M8 13h3M8 17h3"/></svg></div><div><h3>Commercial projects</h3><p>Offices, stores, warehouses and restrooms: build-outs and renovations for businesses.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band work" id="work">
+  <div class="wrap">
+    <div class="head"><h2>Recent work</h2><div class="arrows"><button type="button" id="prev" aria-label="Previous photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="Next photos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+    <div class="rail" id="rail" tabindex="0" aria-label="Photos of recent jobs"></div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="head"><h2>How a job works with us</h2></div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Call or send a request</h3><p>Tell us what you need. We come out, look at the job and give you a free estimate.</p></div>
+      <div class="step"><div class="n">2</div><h3>Approve the plan</h3><p>You see the scope, price and timeline in writing before any work starts.</p></div>
+      <div class="step"><div class="n">3</div><h3>We build, you stay updated</h3><p>Our crew does the work, keeps the site clean and keeps you posted until it's done.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about" style="padding-top:0">
+  <div class="wrap about">
+    <img src="building.jpg" alt="Three-story building on a Monroe street" loading="lazy" style="object-position:center 30%">
+    <div>
+      <h2>A local crew that grew one job at a time</h2>
+      <p>SAM NY Construction started as a small handyman service and grew into a full construction company. More than 20 years later, we still run every job the same way: show up when we say, explain what's happening, and treat your place like our own.</p>
+      <h3 id="areas" style="margin-top:22px">Areas we serve</h3>
+      <ul class="areas"><li>Orange County</li><li>Rockland County</li><li>Monroe</li><li>Goshen</li><li>Newburgh</li><li>New Windsor</li><li>Stony Point</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap cgrid">
+    <div>
+      <h2>Get your free estimate</h2>
+      <ul class="info">
+        <li><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg><div><b>Phone</b><a href="tel:+18457876803">(845) 787-6803</a></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h18v14H3z"/><path d="m3 6 9 7 9-7"/></svg><div><b>Email</b><a href="mailto:samnyconstruction@gmail.com">samnyconstruction@gmail.com</a></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Office</b><a href="https://maps.google.com/?q=424+N+Main+St,+Monroe,+NY+10950">424 N Main St, Monroe, NY 10950</a></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Hours</b>Monday–Friday, 7:00 AM – 6:00 PM</div></li>
+      </ul>
+      <div class="social">
+        <a href="https://www.instagram.com/samnyconstruction"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>@samnyconstruction</a>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <h3>Tell us about your project</h3>
+      <label>Name<input id="nm" name="name" autocomplete="name" required></label>
+      <label>Phone<input id="ph" name="phone" type="tel" autocomplete="tel" required></label>
+      <label class="full">Email (optional)<input id="em" name="email" type="email" autocomplete="email"></label>
+      <label>Type of work<select id="tp" name="type"><option>Remodeling</option><option>New construction</option><option>Framing &amp; drywall</option><option>Maintenance &amp; landscaping</option><option>Cleanout / cleanup</option><option>Commercial project</option><option>Something else</option></select></label>
+      <label>Town<input id="tw" name="town" autocomplete="address-level2"></label>
+      <label class="full">What do you need done?<textarea id="ms" name="message"></textarea></label>
+      <button class="btn btn-main" type="submit">Send request</button>
+      <div class="ok" id="ok" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> SAM NY Construction · 424 N Main St, Monroe, NY 10950</span>
+    <span><a href="tel:+18457876803">(845) 787-6803</a> · <a href="mailto:samnyconstruction@gmail.com">samnyconstruction@gmail.com</a></span>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-main" href="tel:+18457876803">Call now</a>
+  <a class="btn btn-line" href="#contact" style="color:var(--brand-dk)">Free estimate</a>
+</div>
+
+<script>
+{
+  const photos=[
+    ['kitchen-open','Kitchen remodel'],['bath','Bathroom remodel'],['roof','Roofing'],['tub-window','Custom tub & tile'],
+    ['siding','Siding'],['kitchen-2','Kitchen & flooring'],['tub-tile','Tile work'],['heatpump','Exterior & deck stairs'],
+    ['driveway','Exterior work'],['kitchen','Kitchen remodel']
+  ];
+  const rail=document.getElementById('rail');
+  rail.innerHTML=photos.map(([f,c])=>`<figure><img src="${f}.jpg" alt="${c} by SAM NY Construction" loading="lazy" width="450" height="600"><figcaption>${c}</figcaption></figure>`).join('');
+  const step=()=>Math.max(240,rail.clientWidth*0.8);
+  document.getElementById('next').addEventListener('click',()=>rail.scrollBy({left:step(),behavior:'smooth'}));
+  document.getElementById('prev').addEventListener('click',()=>rail.scrollBy({left:-step(),behavior:'smooth'}));
+  rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();rail.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();rail.scrollBy({left:-step(),behavior:'smooth'})}});
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  const f=document.getElementById('f'),ok=document.getElementById('ok');
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const v=id=>document.getElementById(id).value.trim();
+    ok.style.display='block';
+    if(!v('nm')||!v('ph')){ok.textContent='Please add your name and phone number so we can call you back.';return}
+    const btn=f.querySelector('button');btn.disabled=true;ok.textContent='Sending…';
+    try{
+      const r=await fetch('https://formsubmit.co/ajax/samnyconstruction@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        body:JSON.stringify({_subject:'New estimate request from the website',Name:v('nm'),Phone:v('ph'),Email:v('em'),'Type of work':v('tp'),Town:v('tw'),Message:v('ms'),_template:'table',_captcha:'false'})});
+      if(!r.ok)throw 0;
+      ok.textContent='Thanks, '+v('nm')+'! We got your request and will call you soon.';f.reset();
+    }catch(_){ok.textContent='Sorry, that didn\'t go through. Please call us at (845) 787-6803.'}
+    btn.disabled=false;
+  });
+}
+</script>
+</body>
+</html>
