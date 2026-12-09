@@ -365,7 +365,7 @@ footer a{color:#fff;text-decoration:none}
     const btn=f.querySelector('button');btn.disabled=true;ok.textContent='Sending…';
     try{
       const r=await fetch('https://formsubmit.co/ajax/samnyconstruction@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-        body:JSON.stringify({_subject:'New estimate request from the website',Name:v('nm'),Phone:v('ph'),Email:v('em'),'Type of work':v('tp'),Town:v('tw'),Message:v('ms'),_template:'table',_captcha:'false'})});
+        body:JSON.stringify({_subject:'New estimate request from the website',Name:v('nm'),Phone:v('ph'),Email:v('em'),'Type of work':v('tp'),Town:v('tw'),Message:v('ms'),_template:'table',_captcha:'false',_cc:'yossisamconstruction@gmail.com'})});
       if(!r.ok)throw 0;
       ok.textContent='Thanks, '+v('nm')+'! We got your request and will call you soon.';f.reset();
     }catch(_){ok.textContent='Sorry, that didn\'t go through. Please call us at (845) 787-6803.'}
