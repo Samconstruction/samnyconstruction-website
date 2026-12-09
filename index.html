@@ -199,8 +199,8 @@ footer a{color:#fff;text-decoration:none}
       <a class="phone-big" href="tel:+18457876803"><small>Call or text the office</small>(845) 787-6803</a>
     </div>
     <div class="board">
-      <img data-i="0" src="kitchen-3.webp" alt="Finished kitchen with white cabinets, black stone island and marble tile floor" width="750" height="1000">
-      <img data-i="2" class="b2" src="new-build.webp" alt="New home built by SAM NY Construction" style="object-fit:cover" width="750" height="1000">
+      <img data-f="kitchen-3" src="kitchen-3.webp" alt="Finished kitchen with white cabinets, black stone island and marble tile floor" width="750" height="1000">
+      <img data-f="new-build" class="b2" src="new-build.webp" alt="New home built by SAM NY Construction" style="object-fit:cover" width="750" height="1000">
       <div class="stamp"><b>20+</b>years</div>
     </div>
   </div>
@@ -342,7 +342,7 @@ footer a{color:#fff;text-decoration:none}
   const show=i=>{cur=(i+photos.length)%photos.length;const[f,c]=photos[cur];lbi.src=f+'.webp';lbi.alt=c;lbc.textContent='';lbn.textContent=(cur+1)+' / '+photos.length};
   const open=i=>{lastFocus=document.activeElement;show(i);lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbx').focus()};
   const close=()=>{lb.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()};
-  document.addEventListener('click',e=>{const el=e.target.closest('[data-i]');if(el&&!lb.contains(el)){open(+el.dataset.i)}});
+  document.addEventListener('click',e=>{const el=e.target.closest('[data-i],[data-f]');if(el&&!lb.contains(el)){open(el.dataset.f?photos.findIndex(p=>p[0]===el.dataset.f):+el.dataset.i)}});
   document.getElementById('lbx').addEventListener('click',close);
   document.getElementById('lbp').addEventListener('click',()=>show(cur-1));
   document.getElementById('lbnx').addEventListener('click',()=>show(cur+1));
