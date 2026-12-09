@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SAM NY Construction (Sam Construction) – General Contractor in Monroe, NY</title>
-<meta name="description" content="SAM NY Construction — new construction, remodeling, commercial build-outs, framing & drywall, maintenance and cleanouts in Monroe, Orange County and Rockland County, NY. Free estimates: (845) 787-6803.">
+<meta name="description" content="SAM NY Construction (Sam Construction) — general contractor in Monroe, NY. New construction, remodeling, kitchens and bathrooms, framing and drywall, done by a team of specialists across Orange and Rockland County. Free estimates: (845) 787-6803.">
 <link rel="icon" href="sam-logo.webp">
 <meta property="og:title" content="SAM NY Construction — Monroe, NY">
 <meta property="og:description" content="New construction, remodeling and commercial projects across Orange and Rockland County. Free estimates: (845) 787-6803.">
@@ -53,7 +53,7 @@ img{display:block;max-width:100%;height:auto}
 /* header */
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hd{display:flex;align-items:center;gap:18px;height:68px}
-.hd .logo{height:50px;width:auto}
+.hd .logo{height:56px;width:auto}
 nav{display:flex;gap:22px;margin-left:auto;font-weight:500}
 nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
 .hd .btn{min-height:42px;padding:0 18px}
@@ -94,7 +94,7 @@ nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
 @media(max-width:560px){.svc{grid-template-columns:1fr}.card{flex-direction:row;align-items:flex-start;gap:16px;padding:18px}.card .ic{flex:none}}
 
 /* work gallery */
-.work{background:var(--soft)}
+.work{background:#fff}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .grid button{all:unset;cursor:pointer;position:relative;display:block;border-radius:var(--r);overflow:hidden;background:#dfe5ee}
 .grid button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
@@ -117,6 +117,14 @@ nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
 .lb .prev{left:12px}.lb .next{right:12px}
 .lb-cap{text-align:center;padding:0 16px calc(14px + env(safe-area-inset-bottom));font-size:15px;opacity:.9}
 .board img{cursor:zoom-in}
+.why{background:var(--soft)}
+.whys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.w{background:var(--card);border-radius:var(--r);padding:22px;border:1px solid var(--line)}
+.w .ic{width:48px;height:48px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;margin-bottom:14px}
+.w .ic svg{width:24px;height:24px}
+.w p{color:var(--muted);font-size:15.5px;margin:8px 0 0}
+@media(max-width:1000px){.whys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.whys{grid-template-columns:1fr}}
 /* process */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s}
 .step{border-top:4px solid var(--brand);padding-top:18px}
@@ -170,7 +178,7 @@ footer a{color:#fff;text-decoration:none}
   <div class="wrap hd">
     <a href="#top" aria-label="SAM NY Construction home"><img class="logo" src="sam-logo.webp" alt="SAM Construction logo" width="600" height="476"></a>
     <nav aria-label="Main">
-      <a href="#services">Services</a><a href="#work">Our work</a><a href="#about">About</a><a href="#areas">Areas</a><a href="#contact">Contact</a>
+      <a href="#services">Services</a><a href="#why">Why SAM</a><a href="#work">Our work</a><a href="#about">About</a><a href="#areas">Areas</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn btn-main" href="tel:+18457876803"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg>(845) 787-6803</a>
   </div>
@@ -181,8 +189,8 @@ footer a{color:#fff;text-decoration:none}
   <div class="wrap">
     <div>
       <span class="tag">Free estimates · Monroe, NY</span>
-      <h1>Building, remodeling and fixing homes and businesses across Orange and Rockland County</h1>
-      <p class="lead">SAM NY Construction has spent more than 20 years on kitchens, baths, new builds, framing, roofing, siding and upkeep, with one crew from first visit to final walkthrough.</p>
+      <h1>Every trade, done by a specialist.</h1>
+      <p class="lead">SAM NY Construction brings together a large team of skilled tradespeople, each focused on their own craft, from framing and carpentry to tile, roofing and finishes. Your project is handled by specialists at every stage, managed by one team from start to finish.</p>
       <div class="cta">
         <a class="btn btn-main" href="#contact">Get a free estimate</a>
         <a class="btn btn-line" href="#work">See our work</a>
@@ -199,10 +207,10 @@ footer a{color:#fff;text-decoration:none}
 
 <div class="strip">
   <ul>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Fair, honest pricing</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg>Clear updates</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/></svg>Respect for your home</li>
-    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.5 5.5 6 .6-4.5 4 1.3 6L12 16l-5.3 3.1 1.3-6-4.5-4 6-.6z"/></svg>Careful workmanship</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4L19 6"/></svg>Specialists at every stage</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg>Easy to reach</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg>Clear communication</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Dependable scheduling</li>
   </ul>
 </div>
 
@@ -215,7 +223,7 @@ footer a{color:#fff;text-decoration:none}
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4v16M10 4v16M16 4v16M2 8h20M2 16h20"/></svg></div><div><h3>Framing &amp; drywall</h3><p>Walls, rooms, closets, bathrooms and commercial build-outs, framed, hung and finished.</p></div></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div><div><h3>Maintenance &amp; landscaping</h3><p>Repairs, siding, roofing, concrete paths and yard work that keep a property in shape.</p></div></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h13l3 4v6H3zM3 17h16M7 20a2 2 0 1 0 0-.1M16 20a2 2 0 1 0 0-.1M16 7v4h3"/></svg></div><div><h3>Cleanouts &amp; cleanup</h3><p>Full property cleanouts, debris removal and job-site cleanup, done fast and left broom-clean.</p></div></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V5h9v16M14 9h5v12M8 9h3M8 13h3M8 17h3"/></svg></div><div><h3>Commercial projects</h3><p>Offices, stores, warehouses and restrooms: build-outs and renovations for businesses.</p></div></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></svg></div><div><h3>Kitchens &amp; bathrooms</h3><p>Cabinets, counters, tile, showers and tubs, built and finished by specialists in each trade.</p></div></div>
     </div>
   </div>
 </section>
@@ -224,6 +232,19 @@ footer a{color:#fff;text-decoration:none}
   <div class="wrap">
     <div class="head"><h2>Recent work</h2><p>Tap any photo to see it full size.</p></div>
     <div class="grid" id="grid" aria-label="Photos of recent jobs"></div>
+  </div>
+</section>
+
+<section class="band why" id="why">
+  <div class="wrap">
+    <div class="head"><h2>Why homeowners and businesses choose SAM</h2></div>
+    <div class="whys">
+      <div class="w"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></div><h3>Specialists at every stage</h3><p>Each part of your project is handled by experienced tradespeople in that field.</p></div>
+      <div class="w"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1z"/></svg></div><h3>We're easy to reach</h3><p>Calls are answered during business hours, and every message gets a prompt reply.</p></div>
+      <div class="w"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg></div><h3>Clear communication</h3><p>You'll know the plan, the price and the schedule before work begins, with updates along the way.</p></div>
+      <div class="w"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Dependable scheduling</h3><p>We show up when we say we will and keep your project moving.</p></div>
+      <div class="w"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></div><h3>One point of contact</h3><p>We coordinate everything, including licensed electrical, plumbing and HVAC professionals, so you deal with one team.</p></div>
+    </div>
   </div>
 </section>
 
@@ -242,8 +263,8 @@ footer a{color:#fff;text-decoration:none}
   <div class="wrap about">
     <img src="crew.webp" alt="The SAM NY Construction crew on a job site" loading="lazy" style="object-position:center 60%">
     <div>
-      <h2>A local crew that grew one job at a time</h2>
-      <p>SAM NY Construction started as a small handyman service and grew into a full construction company. More than 20 years later, we still run every job the same way: show up when we say, explain what's happening, and treat your place like our own.</p>
+      <h2>A local team built on skilled trades</h2>
+      <p>SAM NY Construction started as a small handyman service and grew into a full construction company serving Orange and Rockland County for more than 20 years. Today our team includes skilled tradespeople in every stage of construction, so each part of your project gets the right hands, with one team managing it from first visit to final walkthrough.</p>
       <h3 id="areas" style="margin-top:22px">Areas we serve</h3>
       <ul class="areas"><li>Orange County</li><li>Rockland County</li><li>Monroe</li><li>Goshen</li><li>Newburgh</li><li>New Windsor</li><li>Stony Point</li></ul>
     </div>
@@ -269,7 +290,7 @@ footer a{color:#fff;text-decoration:none}
       <label>Name<input id="nm" name="name" autocomplete="name" required></label>
       <label>Phone<input id="ph" name="phone" type="tel" autocomplete="tel" required></label>
       <label class="full">Email (optional)<input id="em" name="email" type="email" autocomplete="email"></label>
-      <label>Type of work<select id="tp" name="type"><option>Remodeling</option><option>New construction</option><option>Framing &amp; drywall</option><option>Maintenance &amp; landscaping</option><option>Cleanout / cleanup</option><option>Commercial project</option><option>Something else</option></select></label>
+      <label>Type of work<select id="tp" name="type"><option>Remodeling</option><option>New construction</option><option>Framing &amp; drywall</option><option>Maintenance &amp; landscaping</option><option>Cleanout / cleanup</option><option>Kitchen or bathroom</option><option>Something else</option></select></label>
       <label>Town<input id="tw" name="town" autocomplete="address-level2"></label>
       <label class="full">What do you need done?<textarea id="ms" name="message"></textarea></label>
       <button class="btn btn-main" type="submit">Send request</button>
