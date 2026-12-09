@@ -96,9 +96,10 @@ nav a{text-decoration:none;color:var(--muted)}nav a:hover{color:var(--ink)}
 /* work gallery */
 .work{background:#fff}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.grid button[hidden]{display:none}
 .grid button{all:unset;cursor:pointer;position:relative;display:block;border-radius:var(--r);overflow:hidden;background:#dfe5ee}
 .grid button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .35s}
+.grid img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .35s}
 .grid button:hover img{transform:scale(1.03)}
 .grid span{position:absolute;left:8px;bottom:8px;right:8px;background:rgba(255,255,255,.94);color:var(--ink);font-weight:600;font-size:13px;padding:4px 10px;border-radius:999px;width:max-content;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grid .zoom{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;color:#fff}
@@ -232,6 +233,7 @@ footer a{color:#fff;text-decoration:none}
   <div class="wrap">
     <div class="head"><h2>Recent work</h2><p>Tap any photo to see it full size.</p></div>
     <div class="grid" id="grid" aria-label="Photos of recent jobs"></div>
+    <div class="more"><button type="button" class="btn btn-line" id="morebtn" style="color:var(--brand-dk)">Show all photos</button></div>
   </div>
 </section>
 
@@ -323,14 +325,17 @@ footer a{color:#fff;text-decoration:none}
 <script>
 {
   const photos=[
-    ['kitchen-3','Kitchen remodel'],['kitchen','Kitchen remodel'],['new-build','New construction'],['bath','Bathroom remodel'],
-    ['addition','Home addition'],['roof','Roofing'],['tub-window','Custom tub & tile'],['framing','Framing'],
-    ['siding','Siding & exterior'],['kitchen-2','Kitchen & flooring'],['addition-2','New addition'],['walkway','Paver walkway'],
-    ['rough-in','Bathroom rough-in'],['bath-2','Bathroom remodel'],['trucks','Our crew on site'],['exterior','Exterior & deck stairs'],
-    ['tub-tile','Tile work'],['crew','The SAM crew']
+    ['kitchen-3','Kitchen remodel'],['gp-house-finished','Home addition & siding'],['gp-kitchen-gray','Kitchen remodel'],['gp-roof-framing','Roof framing'],
+    ['gp-kitchen-white','Kitchen remodel'],['gp-deck','Deck construction'],['bath','Bathroom remodel'],['gp-dormer','Dormer & roofing'],
+    ['gp-kitchen-wood','Kitchen & flooring'],['gp-framing','Addition framing'],['tub-window','Custom tub & tile'],['gp-house-finished-2','Finished home'],
+    ['gp-attic','Vaulted ceiling framing'],['gp-stairs','Deck stairs & railings'],['new-build','New construction'],['gp-gazebo','Gazebo & benches'],
+    ['gp-kitchenette','Kitchenette'],['gp-sheathing','Roof sheathing'],['roof','Roofing'],['gp-addition','Second-floor addition'],
+    ['gp-slab','Concrete slab'],['addition','Home addition'],['siding','Siding & exterior'],['walkway','Paver walkway'],
+    ['bath-2','Bathroom remodel'],['framing','Framing'],['trucks','Our crew on site'],['crew','The SAM crew']
   ];
-  const grid=document.getElementById('grid');
-  grid.innerHTML=photos.map(([f,c],i)=>`<button type="button" data-i="${i}" aria-label="View ${c} photo full size"><img src="${f}.webp" alt="${c} by SAM NY Construction" loading="lazy" width="750" height="1000"><span>${c}</span><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></i></button>`).join('');
+  const grid=document.getElementById('grid');const FIRST=12;
+  grid.innerHTML=photos.map(([f,c],i)=>`<button type="button" data-i="${i}"${i>=FIRST?' class="more-ph" hidden':''} aria-label="View ${c} photo full size"><img src="${f}.webp" alt="${c} by SAM NY Construction" loading="lazy" width="750" height="1000"><span>${c}</span><i class="zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></i></button>`).join('');
+  document.getElementById('morebtn').addEventListener('click',e=>{const h=document.querySelectorAll('.more-ph');const show=[...h].some(x=>x.hidden);h.forEach(x=>x.hidden=!show);e.currentTarget.textContent=show?'Show fewer photos':'Show all photos';if(!show)document.getElementById('work').scrollIntoView({behavior:'smooth'})});
   const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc'),lbn=document.getElementById('lbn');
   let cur=0,lastFocus=null;
   const show=i=>{cur=(i+photos.length)%photos.length;const[f,c]=photos[cur];lbi.src=f+'.webp';lbi.alt=c;lbc.textContent=c;lbn.textContent=(cur+1)+' / '+photos.length};
