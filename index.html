@@ -360,7 +360,7 @@ footer a{color:#fff;text-decoration:none}
   lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
   lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)show(dx<0?cur+1:cur-1);sx=null});
   document.getElementById('yr').textContent=new Date().getFullYear();
-  const APP_URL='https://script.google.com/macros/s/AKfycbyGL8pzN-0bixkiSjSb7okq7lImfqy7RMPzIOxqfUjXPgu2sDCmPLbK3K1Tf20L8Y-q2g/exec'; /* TEST server while testing – MAIN after Yossi's yes */
+  const APP_URL='https://script.google.com/macros/s/AKfycbzpqSmxJNPs_hyrYWYbG6Zr68zgRWNzDu5CPdcoUv8sTVyzmc8lbT9QFZwJQroZpY3R/exec'; /* TEST server while testing – MAIN after Yossi's yes */
   const f=document.getElementById('f'),ok=document.getElementById('ok');
   f.addEventListener('submit',async e=>{
     e.preventDefault();
