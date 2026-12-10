@@ -302,6 +302,7 @@ footer a{color:#fff;text-decoration:none}
       <label>Type of work<select id="tp" name="type"><option>Remodeling</option><option>New construction</option><option>Framing &amp; drywall</option><option>Maintenance &amp; landscaping</option><option>Cleanout / cleanup</option><option>Kitchen or bathroom</option><option>Something else</option></select></label>
       <label>Town<input id="tw" name="town" autocomplete="address-level2"></label>
       <label class="full">What do you need done?<textarea id="ms" name="message"></textarea></label>
+      <input id="hpw" name="sam_hp_x" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <button class="btn btn-main" type="submit">Send request</button>
       <div class="ok" id="ok" role="status"></div>
     </form>
@@ -359,6 +360,7 @@ footer a{color:#fff;text-decoration:none}
   lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
   lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>45)show(dx<0?cur+1:cur-1);sx=null});
   document.getElementById('yr').textContent=new Date().getFullYear();
+  const APP_URL='https://script.google.com/macros/s/AKfycbyGL8pzN-0bixkiSjSb7okq7lImfqy7RMPzIOxqfUjXPgu2sDCmPLbK3K1Tf20L8Y-q2g/exec'; /* TEST server while testing – MAIN after Yossi's yes */
   const f=document.getElementById('f'),ok=document.getElementById('ok');
   f.addEventListener('submit',async e=>{
     e.preventDefault();
@@ -366,6 +368,8 @@ footer a{color:#fff;text-decoration:none}
     ok.style.display='block';
     if(!v('nm')||!v('ph')){ok.textContent='Please add your name and phone number so we can call you back.';return}
     const btn=f.querySelector('button');btn.disabled=true;ok.textContent='Sending…';
+    /* SAM Works app: the request also goes straight into the office app as a job request (the email below stays as the backup) */
+    try{fetch(APP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'websiteRequest',payload:{name:v('nm'),phone:v('ph'),email:v('em'),type:v('tp'),town:v('tw'),message:v('ms'),website:document.getElementById('hpw').value}})}).catch(()=>{})}catch(_){}
     try{
       const r=await fetch('https://formsubmit.co/ajax/samnyconstruction@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
         body:JSON.stringify({_subject:'New estimate request from the website',Name:v('nm'),Phone:v('ph'),Email:v('em'),'Type of work':v('tp'),Town:v('tw'),Message:v('ms'),_template:'table',_captcha:'false',_cc:'yossisamconstruction@gmail.com'})});
